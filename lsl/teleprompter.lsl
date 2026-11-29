@@ -1,8 +1,9 @@
-// SLCG Screens — Teleprompter v1.2 (see README.md)
+// SLCG Screens — Teleprompter v1.3 (see README.md)
 
-integer FACE_FORWARD = 2;           // button face: next image
-integer FACE_BACK    = 4;           // button face: previous image
-integer FACE_DISPLAY = 0;           // face that shows the image
+integer LINK_BACK    = 1;           // linked part that works as the Back button
+integer LINK_FORWARD = 2;           // linked part that works as the Forward button
+integer LINK_DISPLAY = 3;           // linked part that shows the image
+integer FACE_DISPLAY = 0;           // face of LINK_DISPLAY that shows the image
 
 integer CHANNEL      = -730917;     // must match display_screen.lsl
 string  PREFIX       = "SLCGSCR";   // must match display_screen.lsl
@@ -57,7 +58,7 @@ show()
     if (gIndex < 0)      gIndex = count - 1;
 
     string tex = textureRef(llGetInventoryName(INVENTORY_TEXTURE, gIndex));
-    llSetTexture(tex, FACE_DISPLAY);
+    llSetLinkTexture(LINK_DISPLAY, tex, FACE_DISPLAY);
     llShout(CHANNEL, PREFIX + "|SHOW|" + tex);
 }
 
@@ -86,10 +87,10 @@ default
         integer i;
         for (i = 0; i < n; ++i)
         {
-            integer face = llDetectedTouchFace(i);
-            if ((face == FACE_FORWARD || face == FACE_BACK) && allowed(llDetectedKey(i)))
+            integer link = llDetectedLinkNumber(i);
+            if ((link == LINK_FORWARD || link == LINK_BACK) && allowed(llDetectedKey(i)))
             {
-                if (face == FACE_FORWARD) ++gIndex;
+                if (link == LINK_FORWARD) ++gIndex;
                 else --gIndex;
                 show();
             }

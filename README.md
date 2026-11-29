@@ -16,7 +16,7 @@ Only the people you choose can change the images, so nobody in the crowd can cli
 You only need to do this once.
 
 1. **Rez the teleprompter**, the podium screen with the two buttons.
-2. **Add the teleprompter script.** Right-click the teleprompter, choose **Edit**, and open the **Content** tab. Drag `teleprompter.lsl` from your inventory into the Content tab.
+2. **Add the teleprompter script.** Right-click the teleprompter, choose **Edit**, and open the **Content** tab. Make sure **Edit Linked** is *not* ticked, so the Content tab shows the teleprompter's main part. Drag `teleprompter.lsl` from your inventory into the Content tab.
 3. **Add your images.** Drag the images from your inventory into the same Content tab. The first image appears on the teleprompter straight away. See [Your images](#your-images) for how to put them in order.
 4. **Add the speakers list.** In the Content tab, click **New Note**. Rename the notecard to exactly `Speakers` (with a capital S), then open it and type in the names. See [Who can change the images](#who-can-change-the-images).
 5. **Rez the big screens** where you want them, no more than 100 metres from the teleprompter.
@@ -69,7 +69,8 @@ jane
 | A speaker clicks but nothing changes | Their name is spelled correctly in the notecard, it's their username or full name and not their display name, and the notecard is named exactly `Speakers`. |
 | A big screen doesn't change | The screen is within 100 metres of the teleprompter and has the same owner. Try **Reset Scripts** on the screen: select it, then choose **Build > Scripts > Reset Scripts**. |
 | A big screen shows a different image | Reset its scripts as above. It will pick up the current image. |
-| The image appears on the wrong part of the screen or button | The face numbers need changing. See below. |
+| The image appears on the wrong part of the teleprompter, or the wrong button works | The link or face numbers need changing. See below. |
+| A big screen shows the image on the wrong surface | `FACE_SCREEN` needs changing. See below. |
 | The teleprompter shows nothing | It has no images in its Content tab yet. |
 
 ## Settings (for the builder)
@@ -78,13 +79,16 @@ These are set at the top of each script. Open the script from the Content tab, c
 
 | Setting | Script | Current value | What it does |
 |---|---|---|---|
-| `FACE_FORWARD` | teleprompter | `2` | The part of the teleprompter that works as the Forward button. |
-| `FACE_BACK` | teleprompter | `4` | The part of the teleprompter that works as the Back button. |
-| `FACE_DISPLAY` | teleprompter | `0` | The part of the teleprompter that shows the image. |
-| `FACE_SCREEN` | display screen | `1` | The part of the big screen that shows the image. |
+| `LINK_BACK` | teleprompter | `1` | The linked part that works as the Back button. |
+| `LINK_FORWARD` | teleprompter | `2` | The linked part that works as the Forward button. |
+| `LINK_DISPLAY` | teleprompter | `3` | The linked part that shows the image. |
+| `FACE_DISPLAY` | teleprompter | `0` | The surface of that part that shows the image. |
+| `FACE_SCREEN` | display screen | `1` | The surface of the big screen that shows the image. |
 | `CHANNEL` | both | `-730917` | The private channel the teleprompter and screens talk on. It must be the same in both scripts. |
 | `PREFIX` | both | `SLCGSCR` | A label on every message. It must be the same in both scripts. |
 | `SPEAKERS_NOTECARD` | teleprompter | `Speakers` | The name of the speakers notecard. |
+
+**Link numbers.** The teleprompter is made of three parts linked together: the Back button, the Forward button and the display. Each part has a number. The main part is number 1, and it's the one that holds the script, images and notecard. Clicking anywhere on a button part works that button. The person who linked the parts can tell you which is which. In Firestorm, ticking **Edit Linked** and clicking a part also shows its link number in the Edit window. If the teleprompter is unlinked and relinked, the numbers can change and may need updating here.
 
 **Face numbers.** Each surface of a model has a number, starting at 0. For a mesh, the numbers follow the order of the materials when the model was made, so the person who made the mesh can tell you which is which. If the model changes, these numbers may need updating.
 
